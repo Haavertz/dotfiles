@@ -8,6 +8,7 @@ hl.bind(mod .. " + A", hl.dsp.exec_cmd(p.quickshell_reload))
 hl.bind(mod .. " + L", hl.dsp.exec_cmd(p.lock))
 hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + J", hl.dsp.layout("togglesplit"))
+hl.bind(mod .. " + X", hl.dsp.exec_cmd(p.shot))
 hl.bind(mod .. " + SHIFT + W", hl.dsp.exec_cmd(p.wallpaper))
 
 hl.bind(mod .. " + C", hl.dsp.window.close())
@@ -30,7 +31,6 @@ hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 hl.bind("ALT + Tab", hl.dsp.window.cycle_next())
 
 -- sound
-
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
 hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
