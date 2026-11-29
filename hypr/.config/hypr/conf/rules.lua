@@ -15,3 +15,10 @@ hl.device({
     sensitivity = -0.5,
 })
 
+hl.window_rule({
+   name     = "firefox-float",
+   match    = { class = "firefox$" },
+   float    = true,
+   size     = "1200 800",
+   center   = true,
+})
