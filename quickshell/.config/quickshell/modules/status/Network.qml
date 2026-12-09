@@ -1,4 +1,5 @@
 import Quickshell
+import Quickshell.Io
 import Quickshell.Networking
 import QtQuick
 
@@ -50,6 +51,28 @@ Item {
       anchors.fill: parent
       hoverEnabled: true
       cursorShape: Qt.PointingHandCursor
-      onClicked: Quickshell.execDetached(["kitty", "nmtui"])
+      onClicked: popup.visible = !popup.visible
+      onContainsMouseChanged: closeDelay.restart()
+   }
+
+   Timer {
+      id: closeDelay
+      interval: 300
+      onTriggered: if (!pointer.containsMouse && !popup.hovered && !popup.typing) popup.visible = false
+   }
+
+   NetworkPopup {
+      id: popup
+      screen: root.QsWindow.window?.screen ?? null
+      visible: false
+      onHoveredChanged: closeDelay.restart()
+   }
+
+   IpcHandler {
+      target: "network"
+
+      function toggle(): void { popup.visible = !popup.visible }
+      function open(): void { popup.visible = true }
+      function close(): void { popup.visible = false }
    }
 }
