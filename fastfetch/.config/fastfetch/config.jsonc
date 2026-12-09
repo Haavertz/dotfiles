@@ -19,11 +19,7 @@
     { "type": "uptime" },
     { "type": "packages" },
     { "type": "cpu" },
-    { "type": "memory" },
-    {
-        "type": "colors",
-        "symbol": "circle"
-    }
+    { "type": "memory" }
   ]
 }
 
