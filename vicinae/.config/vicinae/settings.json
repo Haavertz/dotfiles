@@ -41,6 +41,11 @@
                "alias": "ys"
             }
          }
+      },
+      "snippets": {
+         "preferences": {
+            "layout": "br"
+         }
       }
    }
 }
