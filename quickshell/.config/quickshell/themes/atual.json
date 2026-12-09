@@ -1,0 +1,27 @@
+{
+    "name": "Atual",
+    "alpha": "100",
+    "special": {
+        "background": "#0B0D0F",
+        "foreground": "#e1e4e1",
+        "cursor": "#e1e4e1"
+    },
+    "colors": {
+        "color0": "#0B0D0F",
+        "color1": "#C91C34",
+        "color2": "#79817D",
+        "color3": "#76898B",
+        "color4": "#6EAACA",
+        "color5": "#99A4A1",
+        "color6": "#C2C4BB",
+        "color7": "#e1e4e1",
+        "color8": "#9d9f9d",
+        "color9": "#C91C34",
+        "color10": "#79817D",
+        "color11": "#76898B",
+        "color12": "#6EAACA",
+        "color13": "#99A4A1",
+        "color14": "#C2C4BB",
+        "color15": "#e1e4e1"
+    }
+}

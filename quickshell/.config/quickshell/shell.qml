@@ -4,60 +4,45 @@ import Quickshell
 import Quickshell.Io
 import QtQuick
 
+import "services"
+import "modules/bar"
+import "modules/wallpaper"
+
 ShellRoot {
-    id: shell
+   IpcHandler {
+      target: "wallpaper"
 
-    property bool wallpaperVisible: false
+      function open(): void { Appearance.wallpaperPanelVisible = true }
+      function close(): void { Appearance.wallpaperPanelVisible = false }
+      function toggle(): void { Appearance.wallpaperPanelVisible = !Appearance.wallpaperPanelVisible }
+      function status(): bool { return Appearance.wallpaperPanelVisible }
+   }
 
-    WalTheme {
-        id: shellTheme
-    }
+   IpcHandler {
+      target: "theme"
 
-    IpcHandler {
-        target: "wallpaper"
+      function set(name: string): void { Appearance.setTheme(name) }
+      function current(): string { return Appearance.theme }
+      function toggle(): void { Appearance.themePopupVisible = !Appearance.themePopupVisible }
+   }
 
-        function show(): void {
-            shell.wallpaperVisible = true;
-        }
+   Variants {
+      model: Quickshell.screens.length > 0 ? [Quickshell.screens[0]] : []
 
-        function hide(): void {
-            shell.wallpaperVisible = false;
-        }
+      delegate: Component {
+         Scope {
+            id: screenScope
 
-        function toggle(): void {
-            shell.wallpaperVisible = !shell.wallpaperVisible;
-        }
+            required property var modelData
 
-        function status(): bool {
-            return shell.wallpaperVisible;
-        }
-    }
-
-    Variants {
-        model: Quickshell.screens.length > 0 ? [Quickshell.screens[0]] : []
-
-        delegate: Component {
-            SideBar {
-                required property var modelData
-
-                screen: modelData
-                theme: shellTheme
+            Bar {
+               screen: screenScope.modelData
             }
-        }
-    }
 
-    Variants {
-        model: Quickshell.screens.length > 0 ? [Quickshell.screens[0]] : []
-
-        delegate: Component {
-            WallpaperPicker {
-                required property var modelData
-
-                screen: modelData
-                theme: shellTheme
-                visible: shell.wallpaperVisible
-                onCloseRequested: shell.wallpaperVisible = false
+            WallpaperPanel {
+               screen: screenScope.modelData
             }
-        }
-    }
+         }
+      }
+   }
 }

@@ -1,0 +1,27 @@
+{
+    "name": "Fallen Seraph",
+    "alpha": "100",
+    "special": {
+        "background": "#0B0D10",
+        "foreground": "#EFF3EE",
+        "cursor": "#EFF3EE"
+    },
+    "colors": {
+        "color0": "#0B0D10",
+        "color1": "#CA1C34",
+        "color2": "#8FA89A",
+        "color3": "#C3C4BA",
+        "color4": "#6E93A8",
+        "color5": "#A35560",
+        "color6": "#9AB8C2",
+        "color7": "#D5DAD5",
+        "color8": "#38474E",
+        "color9": "#E0334B",
+        "color10": "#A6BDB1",
+        "color11": "#DADBD0",
+        "color12": "#8AB0C6",
+        "color13": "#C27480",
+        "color14": "#B8D0D8",
+        "color15": "#EFF3EE"
+    }
+}

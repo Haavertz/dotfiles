@@ -1,0 +1,24 @@
+# Project notes
+
+- Top bar in the style of the Omarchy Waybar. `shell.qml` makes one `Bar` on the first screen.
+- Layout: `modules/bar/Bar.qml` is a 30 px `PanelWindow` at the top. Left: `Workspaces` (launcher icon runs `vicinae toggle`; rofi is not installed, Hyprland workspaces, the name `˹ハーヴェルツ˼`). Center: `Clock`. Right, in the Omarchy order (app icons first, then system icons): `Tray`, 12 px gap, `WallpaperButton`, `ThemeButton`, `Media`, `Network`.
+- `services/` holds singletons: `Colors` reads `~/.cache/wal/colors.json`. `Appearance` holds the active theme (`~/.cache/quickshell/theme`, default `pywal`), the active wallpaper (`path =` in `hyprpaper.conf`) and the panel visibility.
+- Themes: pywal JSON files in `themes/`. `scripts/set-theme.sh <name|pywal>` runs `wal -n --theme` (fixed theme) or `wal -n -i` (colors from the wallpaper). Kitty reads `~/.cache/wal/colors-kitty.conf`, so it follows the theme. `themes/atual.json` is a frozen copy of the pywal colors of wallpaper 21.jpg.
+- `scripts/change-wallpaper.sh` updates hyprpaper and the hyprlock image. It runs `wal` only in pywal mode, so a fixed theme keeps its colors.
+- `WallpaperPanel` (left, below the bar): list of `~/wallpapers`, thumbnails from `preview-<name>.jpg`, check on the active one. Keys: j/k or arrows, Enter, Esc. IPC: `qs ipc call wallpaper toggle|open|close` (`Super+Shift+W` runs toggle). Do not name an IPC function `show`: it clashes with `qs ipc show`.
+- `ThemeButton` opens `ThemePopup` under the palette icon: one `ThemeRow` per file in `themes/` plus `Pywal`. IPC: `qs ipc call theme set <name>|current|toggle`.
+- `Clock` shows only `HH:mm`. On hover it opens `CalendarPopup` (a `PopupWindow`) centered under the clock. The popup stays open while the pointer is on the clock or on the popup; a 120 ms timer closes it. Compact grid: 22 px cells, 6 rows from the Sunday before the 1st, days of other months in `Colors.faint`. Header `mês ano` in lower case on the left, `‹ ›` arrows on the right. Arrows and scroll change the month; closing resets to the current month. Today is a filled accent square with dark text.
+- `Media` is a music icon in `Colors.foreground`, like the other icons. A click toggles `MediaPopup`: a 260x72 card with 6 px corners, 48 px cover with 4 px corners, title, artist and previous/play/next. The card closes 300 ms after the pointer leaves both the icon and the card.
+- `Network` shows only an icon: Wi-Fi strength in 4 levels, the ethernet port (U+F0200) for wired, and the Wi-Fi outline with a red x when offline.
+- Icon standard: 16 px glyphs, 28 px wide cells, `Colors.foreground`. Icon-only `Chip`s get width 28 automatically.
+- `Tray` hides items whose id is in `hidden` (now `vicinae`), and hides itself when empty.
+- No hover highlight on bar icons (user choice); only the pointer cursor changes. Hover still opens the calendar.
+- `components/Chip.qml` is the generic icon + label button, `clicked(mouse)` and `scrolled(wheel)`.
+- Only native Quickshell 0.3.2 modules: `Hyprland`, `Services.Mpris`, `Services.SystemTray`, `Networking`.
+- Nerd Font glyphs in the Private Use Area (U+E000 to U+F8FF) get lost when files are written by tools. Write them as `String.fromCodePoint(0xF4BF)`.
+- Workspace glyphs: U+F4BF for the focused workspace, U+F4C3 for the others.
+- Fonts: `Iosevka` for text, `JetBrainsMono Nerd Font Mono` for icons.
+- Run: `qs -n -d` (the config is `~/.config/quickshell`, a link to the dotfiles). The file watcher sometimes misses an edit: `touch` the file to force a reload (safer than `qs kill`, see below).
+- After QML edits, read `qs log -p ~/.config/quickshell --no-color`.
+- `ydotool` wheel events do not reach Quickshell in this setup, so scroll behavior cannot be tested from a script.
+- Quickshell hot reload can read a half-written file and fail, and `qs kill` on an instance can crash it in `QWindow::unsetCursor` (Qt 6.12.0 build on Qt 6.12.1). The crash handler restarts it. Check `qs list --all` after a restart.
