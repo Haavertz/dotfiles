@@ -116,7 +116,6 @@ PanelWindow {
 
             required property string modelData
             required property int index
-            readonly property bool active: Appearance.wallpaper.endsWith("/" + modelData)
             readonly property bool selected: ListView.isCurrentItem
             property bool previewFailed: false
 
@@ -146,25 +145,6 @@ PanelWindow {
                   color: "transparent"
                   border.width: card.selected || area.containsMouse ? 2 : 0
                   border.color: Colors.accent
-               }
-
-               Rectangle {
-                  visible: card.active
-                  anchors.right: parent.right
-                  anchors.top: parent.top
-                  anchors.margins: 8
-                  width: 22
-                  height: 22
-                  radius: 11
-                  color: Colors.accent
-
-                  Text {
-                     anchors.centerIn: parent
-                     text: String.fromCodePoint(0xF012C)
-                     color: Colors.background
-                     font.family: "JetBrainsMono Nerd Font Mono"
-                     font.pixelSize: 14
-                  }
                }
             }
 
