@@ -125,7 +125,7 @@ Item {
 
       Rectangle {
          anchors.left: parent.left
-         anchors.leftMargin: 28
+         anchors.leftMargin: 0
          anchors.right: confirm.left
          anchors.rightMargin: 6
          height: parent.height
@@ -167,7 +167,7 @@ Item {
       Rectangle {
          id: confirm
          anchors.right: parent.right
-         anchors.rightMargin: 8
+         anchors.rightMargin: 0
          anchors.verticalCenter: parent.verticalCenter
          height: parent.height
          width: height
