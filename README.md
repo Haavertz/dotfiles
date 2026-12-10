@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/desktop.png" alt="Hyprland desktop with the Quickshell bar, the wallpaper picker and fastfetch in kitty">
+  <img src="./assets/desktop.webp" alt="Hyprland desktop with the Quickshell bar, the wallpaper picker and fastfetch in kitty">
 </p>
 
 ## What is inside
