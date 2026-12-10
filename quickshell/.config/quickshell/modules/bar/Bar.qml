@@ -6,14 +6,13 @@ import "../workspaces"
 import "../media"
 import "../tray"
 import "../status"
-import "../wallpaper"
 import "../theme"
 
 PanelWindow {
    id: bar
 
    anchors { top: true; left: true; right: true }
-   implicitHeight: 30
+   implicitHeight: 28
    color: Colors.background
 
    Workspaces {
@@ -36,7 +35,6 @@ PanelWindow {
 
       Row {
          spacing: 2
-         WallpaperButton {}
          ThemeButton {}
          Media {}
          Network {}

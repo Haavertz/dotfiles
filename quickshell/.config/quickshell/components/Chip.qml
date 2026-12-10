@@ -15,7 +15,7 @@ Item {
    signal scrolled(var wheel)
 
    implicitWidth: label === "" ? 28 : row.implicitWidth + 12
-   implicitHeight: 30
+   implicitHeight: 28
 
 
    Row {
@@ -29,7 +29,7 @@ Item {
          text: root.icon
          color: root.iconColor
          font.family: "JetBrainsMono Nerd Font Mono"
-         font.pixelSize: 16
+         font.pixelSize: 15
       }
 
       Text {

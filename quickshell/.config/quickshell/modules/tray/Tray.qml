@@ -24,12 +24,12 @@ Row {
          required property var modelData
 
          width: 28
-         height: 30
+         height: 28
 
 
          IconImage {
             anchors.centerIn: parent
-            implicitSize: 16
+            implicitSize: 15
             source: entry.modelData.icon
          }
 

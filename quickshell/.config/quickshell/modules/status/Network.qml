@@ -21,7 +21,7 @@ Item {
       : 0xF091F
 
    implicitWidth: 28
-   implicitHeight: 30
+   implicitHeight: 28
 
 
    Text {
@@ -30,7 +30,7 @@ Item {
       text: String.fromCodePoint(root.glyph)
       color: root.online ? Colors.foreground : Colors.muted
       font.family: "JetBrainsMono Nerd Font Mono"
-      font.pixelSize: 16
+      font.pixelSize: 15
    }
 
    Text {

@@ -1,7 +1,7 @@
 # Project notes
 
 - Top bar in the style of the Omarchy Waybar. `shell.qml` makes one `Bar` on the first screen.
-- Layout: `modules/bar/Bar.qml` is a 30 px `PanelWindow` at the top. Left: `Workspaces` (launcher icon runs `vicinae toggle`; rofi is not installed, Hyprland workspaces, the name `˹ハーヴェルツ˼`). Center: `Clock`. Right, in the Omarchy order (app icons first, then system icons): `Tray`, 12 px gap, `WallpaperButton`, `ThemeButton`, `Media`, `Network`.
+- Layout: `modules/bar/Bar.qml` is a 28 px `PanelWindow` at the top. Left: `Workspaces` (launcher icon runs `vicinae toggle`; rofi is not installed, Hyprland workspaces, the name `˹ハーヴェルツ˼` at 13 px, a bit dimmer than `foreground`). Center: `Clock`. Right, in the Omarchy order (app icons first, then system icons): `Tray`, 12 px gap, `ThemeButton`, `Media`, `Network`. Icons are 15 px. The bar has no wallpaper button: `SUPER + SHIFT + W` (`scripts/select_wallpaper.sh`) or `qs ipc call wallpaper toggle` opens `WallpaperPanel`.
 - `services/` holds singletons: `Colors` reads `~/.cache/wal/colors.json`. `Appearance` holds the active theme (`~/.cache/quickshell/theme`, default `pywal`), the active wallpaper (`path =` in `hyprpaper.conf`) and the panel visibility.
 - Themes: pywal JSON files in `themes/`. `scripts/set-theme.sh <name|pywal>` runs `wal -n --theme` (fixed theme) or `wal -n -i` (colors from the wallpaper). Kitty reads `~/.cache/wal/colors-kitty.conf`, so it follows the theme. `themes/atual.json` is a frozen copy of the pywal colors of wallpaper 21.jpg.
 - `scripts/change-wallpaper.sh` updates hyprpaper and the hyprlock image. It runs `wal` only in pywal mode, so a fixed theme keeps its colors.

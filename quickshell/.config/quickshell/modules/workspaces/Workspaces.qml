@@ -33,7 +33,7 @@ Row {
             required property var modelData
 
             width: 24
-            height: 30
+            height: 28
 
             Text {
                anchors.centerIn: parent
@@ -42,7 +42,7 @@ Row {
                      ? Colors.urgent
                      : button.modelData.focused ? Colors.foreground : Colors.muted
                font.family: "JetBrainsMono Nerd Font Mono"
-               font.pixelSize: 14
+               font.pixelSize: 13
                font.bold: true
 
                Behavior on color { ColorAnimation { duration: 180 } }
@@ -67,9 +67,9 @@ Row {
       anchors.verticalCenter: parent.verticalCenter
       leftPadding: 8
       text: "˹ハーヴェルツ˼"
-      color: Colors.foreground
+      color: Qt.tint(Colors.foreground, Qt.rgba(Colors.background.r, Colors.background.g, Colors.background.b, 0.3))
       font.family: "Iosevka"
-      font.pixelSize: 14
+      font.pixelSize: 13
       font.bold: true
    }
 }
